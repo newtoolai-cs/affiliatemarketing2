@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TikTok Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#fff;--surface:#F4F5F7;--text:#111;--text2:#5F6368;--text3:#9AA0A6;
+  --coral:#E8453C;--coral-soft:#FFF1F0;--coral-dark:#C93830;
+  --teal:#00BFA5;--teal-soft:#E0F7F4;
+  --violet:#7B61FF;--violet-soft:#F0EDFF;
+  --border:#E8EAED;
+}
+html,body{height:100%;overflow:hidden;font-family:'Manrope',sans-serif;background:#DADCE0}
+body{display:flex;justify-content:center;align-items:center}
+
+.app{width:100%;max-width:430px;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 24px 4px;font-size:14px;font-weight:700;color:var(--text);flex-shrink:0}
+.sbar .r{display:flex;gap:5px;align-items:center}
+.sbar .r svg{width:17px;height:17px;fill:var(--text)}
+
+.hdr{display:flex;align-items:center;justify-content:center;padding:10px 20px 14px;border-bottom:1px solid var(--border);position:relative;flex-shrink:0}
+.hdr .bk{position:absolute;left:16px;background:none;border:none;cursor:pointer;padding:6px;display:flex}
+.hdr .bk svg{width:22px;height:22px;stroke:var(--text);stroke-width:2.2}
+.hdr h1{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;color:var(--text)}
+
+.scr{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;transform:translateX(50px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scr.on{opacity:1;pointer-events:auto;transform:translateX(0)}
+
+.apply-body{padding:28px 24px 130px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.illust-box{width:280px;height:230px;position:relative;margin-bottom:20px}
+.illust-box .fl{position:absolute;animation:bob 3.5s ease-in-out infinite}
+.fl svg{filter:drop-shadow(0 3px 8px rgba(0,0,0,.06))}
+.fl.a{top:5px;right:20px;animation-delay:0s}
+.fl.b{top:30px;left:5px;animation-delay:.8s}
+.fl.c{bottom:50px;left:15px;animation-delay:1.6s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(5deg)}}
+
+.coin-circle{position:absolute;bottom:10px;right:10px;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#FF8A65,var(--coral));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(232,69,60,.28);animation:pulse 3s ease-in-out infinite}
+.coin-circle span{font-family:'Bricolage Grotesque';font-size:30px;font-weight:800;color:#fff}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05) translateY(-3px)}}
+
+.apply-body h2{font-family:'Bricolage Grotesque';font-size:26px;font-weight:800;color:var(--text);line-height:1.2;letter-spacing:-.6px;margin-bottom:14px}
+.apply-body .desc{font-size:14.5px;line-height:1.65;color:var(--text2);max-width:340px;margin-bottom:24px}
+
+.terms-card{background:var(--coral-soft);border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+.terms-dot{width:22px;height:22px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.terms-dot svg{width:12px;height:12px}
+.terms-card p{font-size:12px;line-height:1.6;color:#8B5E5A}
+.terms-card a{color:var(--coral);font-weight:700;text-decoration:none}
+
+.bot{position:absolute;bottom:0;left:0;right:0;padding:14px 20px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#fff 65%,transparent);z-index:30}
+.btn{width:100%;padding:17px;border:none;border-radius:14px;font-family:'Manrope';font-size:16px;font-weight:700;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s,box-shadow .15s}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 6px 22px rgba(232,69,60,.28)}
+.btn-coral:active{transform:scale(.97);box-shadow:0 2px 10px rgba(232,69,60,.2)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 6px 22px rgba(0,191,165,.28)}
+.btn-teal:active{transform:scale(.97)}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:translateX(-100%);animation:shim 3s ease-in-out infinite 1s}
+@keyframes shim{0%{transform:translateX(-100%)}50%,100%{transform:translateX(100%)}}
+
+.verify-body{padding:28px 24px 130px;display:flex;flex-direction:column;align-items:center}
+.verify-body h2{font-family:'Bricolage Grotesque';font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.5px}
+.verify-body .sub{font-size:14px;color:var(--text3);margin-bottom:32px}
+
+.steps{width:100%;display:flex;flex-direction:column;gap:0}
+.step{display:flex;align-items:flex-start;gap:16px;position:relative;padding-bottom:28px}
+.step:last-child{padding-bottom:0}
+.step-line{position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--border);z-index:0;transition:background .5s}
+.step:last-child .step-line{display:none}
+.step-dot{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;z-index:1;transition:all .5s cubic-bezier(.34,1.56,.64,1)}
+.step-dot.pending{background:var(--surface);border:2px solid var(--border)}
+.step-dot.checking{background:#FFF7E1;border:2px solid #FFCA28;animation:dotP 1.2s ease-in-out infinite}
+.step-dot.done{background:var(--teal-soft);border:2px solid var(--teal)}
+@keyframes dotP{0%,100%{box-shadow:0 0 0 0 rgba(255,202,40,.3)}50%{box-shadow:0 0 0 10px rgba(255,202,40,0)}}
+
+.step-content{flex:1;padding-top:8px}
+.step-content h4{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
+.step-content p{font-size:13px;color:var(--text3)}
+.step-tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.3px;opacity:0;transform:translateY(6px);transition:all .4s ease}
+.step-tag.show{opacity:1;transform:translateY(0)}
+.step-tag.pass{background:var(--teal-soft);color:#00897B}
+
+.progress-bar{width:100%;height:4px;background:var(--surface);border-radius:4px;margin:24px 0 8px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#4DD0E1);border-radius:4px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.progress-label{font-size:12px;color:var(--text3);font-weight:600;margin-bottom:4px;text-align:center}
+
+.success-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px 130px;text-align:center}
+.suc-badge{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#66BB6A,#43A047);display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 14px 44px rgba(67,160,71,.35);transform:scale(0)}
+.suc-badge.pop{animation:popUp .6s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes popUp{to{transform:scale(1)}}
+.suc-badge svg{width:50px;height:50px}
+.success-body h2{font-family:'Bricolage Grotesque';font-size:28px;font-weight:800;color:#2E7D32;margin-bottom:10px;letter-spacing:-.5px}
+.success-body p{font-size:14.5px;color:var(--text2);line-height:1.6;max-width:300px}
+
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.ov-box{background:#fff;border-radius:20px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.15);transform:scale(.88);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ov.on .ov-box{transform:scale(1)}
+.spinner{width:38px;height:38px;border:3.5px solid var(--border);border-top-color:var(--coral);border-right-color:var(--violet);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ov-box p{font-size:15px;font-weight:700;color:var(--text)}
+
+.conf-box{position:absolute;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.conf{position:absolute;top:-12px;animation:confDrop linear forwards}
+@keyframes confDrop{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+.apply-body,.verify-body{opacity:0;transform:translateY(18px)}
+.scr.on .apply-body,.scr.on .verify-body{animation:fadeIn .5s ease .1s forwards}
+@keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="scr on" id="scr1">
+    <div class="sbar"><span id="clk">9:41</span><div class="r"><svg viewBox="0 0 18 18"><rect x="0" y="10" width="3" height="8" rx="1"/><rect x="5" y="6" width="3" height="12" rx="1"/><rect x="10" y="3" width="3" height="15" rx="1"/><rect x="15" y="0" width="3" height="18" rx="1"/></svg><svg viewBox="0 0 18 14"><path d="M1 10.5A8 8 0 0 1 9 2a8 8 0 0 1 8 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.5"/></svg><svg viewBox="0 0 25 12"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="14" height="6" rx="1.5"/><path d="M23.5 4.5v3a1.5 1.5 0 0 0 0-3z"/></svg></div></div>
+    <div class="hdr"><button class="bk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M15 19l-7-7 7-7"/></svg></button><h1>TikTok</h1></div>
+    <div class="apply-body">
+      <div class="illust-box">
+        <div class="fl a"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="20" rx="4" fill="#E8F0FE" stroke="#5C8AFF" stroke-width="1.3"/><path d="M14 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#5C8AFF" stroke-width="1.3"/></svg></div>
+        <div class="fl b"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M18 3l4 8.5 9.5 1.4-6.9 6.7 1.6 9.4-8.2-4.3-8.2 4.3 1.6-9.4-6.9-6.7 9.5-1.4z" fill="#FFF3E0" stroke="#FFB74D" stroke-width="1.2"/></svg></div>
+        <div class="fl c"><svg width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="10" width="28" height="18" rx="4" fill="#E0F7F4" stroke="#00BFA5" stroke-width="1.2"/><circle cx="17" cy="19" r="4.5" fill="none" stroke="#00BFA5" stroke-width="1.2"/></svg></div>
+        <svg viewBox="0 0 220 210" fill="none" style="position:absolute;bottom:0;left:50%;transform:translateX(-55%);width:190px;height:200px">
+          <!-- Clean hand-drawn style: thin outlines + soft fills -->
+          <ellipse cx="100" cy="196" rx="46" ry="8" fill="#F0F0ED" opacity=".6"/>
+          <!-- Body -->
+          <path d="M74 128 C74 112 86 108 100 108 C114 108 126 112 126 128 L126 165 C126 180 114 184 100 184 C86 184 74 180 74 165Z" fill="#FFF5EE" stroke="#3D3D3D" stroke-width="1.4"/>
+          <!-- Collar -->
+          <path d="M86 108 L100 122 L114 108" stroke="#3D3D3D" stroke-width="1.2" fill="none"/>
+          <!-- Left arm waving -->
+          <path d="M74 130 C60 124 48 126 44 140 C42 150 48 154 54 152" stroke="#3D3D3D" stroke-width="1.4" fill="none"/>
+          <path d="M54 152 C50 154 48 158 50 160" stroke="#3D3D3D" stroke-width="1.1" fill="none"/>
+          <circle cx="52" cy="153" r="6" fill="#FFF5EE" stroke="none"/>
+          <!-- Right arm -->
+          <path d="M126 126 C138 118 148 120 152 132 C155 142 150 146 146 146" stroke="#3D3D3D" stroke-width="1.4" fill="none"/>
+          <circle cx="148" cy="144" r="5" fill="#FFF5EE" stroke="none"/>
+          <!-- Head -->
+          <ellipse cx="100" cy="72" rx="36" ry="38" fill="#FFF5EE" stroke="#3D3D3D" stroke-width="1.4"/>
+          <!-- Hair top -->
+          <path d="M64 66 C64 30 80 24 100 24 C120 24 136 30 136 66" fill="#3D3D3D" stroke="#3D3D3D" stroke-width="1"/>
+          <!-- Wavy bangs -->
+          <path d="M68 58 C76 48 84 52 92 48 C98 44 106 48 114 46 C122 44 130 50 134 58" fill="#3D3D3D" stroke="#3D3D3D" stroke-width="1"/>
+          <!-- Side hair left -->
+          <path d="M64 66 C58 86 58 100 64 112" stroke="#3D3D3D" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M64 66 C60 84 60 96 64 108" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Side hair right -->
+          <path d="M136 66 C142 86 142 98 136 110" stroke="#3D3D3D" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M136 66 C140 84 140 96 136 108" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Hair shine -->
+          <path d="M80 36 C88 30 96 32 100 28" stroke="#5A5A5A" stroke-width=".8" opacity=".3" fill="none"/>
+          <path d="M108 30 C116 28 124 32 130 38" stroke="#5A5A5A" stroke-width=".8" opacity=".3" fill="none"/>
+          <!-- Eyes -->
+          <ellipse cx="86" cy="74" rx="4" ry="4.5" fill="#3D3D3D"/>
+          <ellipse cx="114" cy="74" rx="4" ry="4.5" fill="#3D3D3D"/>
+          <circle cx="84.5" cy="72.5" r="1.5" fill="#fff"/>
+          <circle cx="112.5" cy="72.5" r="1.5" fill="#fff"/>
+          <!-- Eyebrows -->
+          <path d="M78 64 C84 60 90 62 94 64" stroke="#3D3D3D" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M106 64 C112 60 118 62 122 64" stroke="#3D3D3D" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <!-- Nose -->
+          <path d="M98 82 C99 85 101 85 102 82" stroke="#3D3D3D" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <!-- Smile -->
+          <path d="M88 92 C94 100 106 100 112 92" stroke="#3D3D3D" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <!-- Blush circles -->
+          <ellipse cx="78" cy="86" rx="6" ry="3.5" fill="#FFD1D1" opacity=".35"/>
+          <ellipse cx="122" cy="86" rx="6" ry="3.5" fill="#FFD1D1" opacity=".35"/>
+          <!-- Card in right hand -->
+          <g transform="rotate(-10 152 134)">
+            <rect x="136" y="124" width="28" height="18" rx="3" fill="#EEF2FF" stroke="#3D3D3D" stroke-width="1.1"/>
+            <line x1="140" y1="131" x2="156" y2="131" stroke="#B8C4FF" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="140" y1="136" x2="150" y2="136" stroke="#D4DBFF" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="coin-circle"><span>$</span></div>
+      </div>
+      <h2>Promote products, earn commission</h2>
+      <p class="desc">Earn commission for every eligible sale generated by your shoppable content. To facilitate your application, some of your info will be reviewed.</p>
+      <div class="terms-card">
+        <div class="terms-dot"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3L10 3"/></svg></div>
+        <p>By continuing, you agree to the <a href="#">TikTok Shop Creator Terms of Use</a> and <a href="#">TikTok Shop Creator Privacy Policy</a>, and acknowledge that your basic info, LIVE and video data will be shared with sellers and agencies through Creator Marketplace.</p>
+      </div>
+    </div>
+    <div class="bot"><button class="btn btn-coral" onclick="handleApply()">Apply now</button></div>
+  </div>
+
+  <div class="scr" id="scr2">
+    <div class="sbar"><span>9:41</span><div class="r"><svg viewBox="0 0 18 18"><rect x="0" y="10" width="3" height="8" rx="1"/><rect x="5" y="6" width="3" height="12" rx="1"/><rect x="10" y="3" width="3" height="15" rx="1"/><rect x="15" y="0" width="3" height="18" rx="1"/></svg><svg viewBox="0 0 18 14"><path d="M1 10.5A8 8 0 0 1 9 2a8 8 0 0 1 8 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.5"/></svg><svg viewBox="0 0 25 12"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="14" height="6" rx="1.5"/><path d="M23.5 4.5v3a1.5 1.5 0 0 0 0-3z"/></svg></div></div>
+    <div class="hdr"><h1>Reviewing Application</h1></div>
+    <div class="verify-body">
+      <h2>Verifying your eligibility</h2>
+      <p class="sub">This may take a moment...</p>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-label" id="progLabel">0%</div>
+      <div class="steps">
+        <div class="step"><div class="step-dot pending" id="dot1">📋</div><div class="step-line"></div><div class="step-content"><h4>Account verification</h4><p>Checking your profile status</p><div class="step-tag" id="tag1"></div></div></div>
+        <div class="step"><div class="step-dot pending" id="dot2">👥</div><div class="step-line"></div><div class="step-content"><h4>Community Guidelines</h4><p>Reviewing content compliance</p><div class="step-tag" id="tag2"></div></div></div>
+        <div class="step"><div class="step-dot pending" id="dot3">📊</div><div class="step-line"></div><div class="step-content"><h4>Engagement analysis</h4><p>Evaluating your content performance</p><div class="step-tag" id="tag3"></div></div></div>
+        <div class="step"><div class="step-dot pending" id="dot4">✅</div><div class="step-content"><h4>Final approval</h4><p>Confirming eligibility for the program</p><div class="step-tag" id="tag4"></div></div></div>
+      </div>
+    </div>
+    <div class="bot"><button class="btn btn-teal" id="successBtn" style="opacity:.35;pointer-events:none" onclick="goSuccess()">Continue</button></div>
+  </div>
+
+  <div class="scr" id="scr3">
+    <div class="sbar"><span>9:41</span><div class="r"><svg viewBox="0 0 18 18"><rect x="0" y="10" width="3" height="8" rx="1"/><rect x="5" y="6" width="3" height="12" rx="1"/><rect x="10" y="3" width="3" height="15" rx="1"/><rect x="15" y="0" width="3" height="18" rx="1"/></svg><svg viewBox="0 0 18 14"><path d="M1 10.5A8 8 0 0 1 9 2a8 8 0 0 1 8 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.5"/></svg><svg viewBox="0 0 25 12"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="14" height="6" rx="1.5"/><path d="M23.5 4.5v3a1.5 1.5 0 0 0 0-3z"/></svg></div></div>
+    <div class="hdr"><h1>TikTok</h1></div>
+    <div class="success-body">
+      <div class="suc-badge" id="sucBadge"><svg viewBox="0 0 50 50" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25l9 9L38 16"/></svg></div>
+      <h2>success!</h2>
+      <p>You've been approved for the Creator Affiliate Program. Start promoting products and earning commissions today!</p>
+    </div>
+    <div class="bot"><button class="btn btn-teal" onclick="restart()">Start Earning</button></div>
+  </div>
+
+  <div class="ov" id="ov"><div class="ov-box"><div class="spinner"></div><p id="ovText">Submitting application...</p></div></div>
+  <div class="conf-box" id="confBox"></div>
+</div>
+
+<script>
+var curScr='scr1';
+function go(id){document.getElementById(curScr).classList.remove('on');var n=document.getElementById(id);n.classList.add('on');n.scrollTop=0;curScr=id}
+function showOv(txt,ms){var o=document.getElementById('ov');document.getElementById('ovText').textContent=txt;o.classList.add('on');return new Promise(function(r){setTimeout(function(){o.classList.remove('on');setTimeout(r,250)},ms)})}
+
+function handleApply(){showOv('Submitting application...',1800).then(function(){go('scr2');setTimeout(runVerification,600)})}
+
+function runVerification(){
+  var fill=document.getElementById('progFill'),label=document.getElementById('progLabel');
+  var steps=[{dot:'dot1',tag:'tag1',text:'Verified',delay:0},{dot:'dot2',tag:'tag2',text:'Passed',delay:1400},{dot:'dot3',tag:'tag3',text:'Strong',delay:2800},{dot:'dot4',tag:'tag4',text:'Approved',delay:4200}];
+  var pcts=[25,50,75,100];
+  steps.forEach(function(s,i){
+    setTimeout(function(){var d=document.getElementById(s.dot);d.classList.remove('pending');d.classList.add('checking');fill.style.width=pcts[i]+'%';label.textContent=pcts[i]+'%'},s.delay);
+    setTimeout(function(){var d=document.getElementById(s.dot);d.classList.remove('checking');d.classList.add('done');var t=document.getElementById(s.tag);t.textContent=s.text;t.className='step-tag show pass';var l=d.closest('.step').querySelector('.step-line');if(l)l.style.background='var(--teal)'},s.delay+1000);
+  });
+  setTimeout(function(){var b=document.getElementById('successBtn');b.style.opacity='1';b.style.pointerEvents='auto';label.textContent='Complete!';label.style.color='var(--teal)'},5400);
+}
+
+function goSuccess(){go('scr3');setTimeout(function(){document.getElementById('sucBadge').classList.add('pop');setTimeout(fireConfetti,300)},200)}
+
+function fireConfetti(){var box=document.getElementById('confBox');var cols=['#E8453C','#00BFA5','#7B61FF','#FFB74D','#42A5F5','#EC407A','#FFF','#FFEE58'];for(var i=0;i<80;i++){(function(i){setTimeout(function(){var c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[Math.floor(Math.random()*cols.length)];var s=5+Math.random()*8;c.style.width=s+'px';c.style.height=s+'px';c.style.borderRadius=Math.random()>.5?'50%':'2px';c.style.animationDuration=(2+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*.3)+'s';box.appendChild(c);setTimeout(function(){c.remove()},5000)},i*25)})(i)}}
+
+function restart(){document.getElementById('confBox').innerHTML='';document.getElementById('sucBadge').classList.remove('pop');['dot1','dot2','dot3','dot4'].forEach(function(id){var d=document.getElementById(id);d.classList.remove('done','checking');d.classList.add('pending')});['tag1','tag2','tag3','tag4'].forEach(function(id){var t=document.getElementById(id);t.className='step-tag';t.textContent=''});document.querySelectorAll('.step-line').forEach(function(l){l.style.background='var(--border)'});document.getElementById('progFill').style.width='0';document.getElementById('progLabel').textContent='0%';document.getElementById('progLabel').style.color='';var b=document.getElementById('successBtn');b.style.opacity='.35';b.style.pointerEvents='none';go('scr1')}
+
+(function(){var c=document.getElementById('clk');var n=new Date();c.textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')})();
+</script>
+</body>
+</html>
